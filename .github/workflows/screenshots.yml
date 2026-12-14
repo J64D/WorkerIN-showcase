@@ -1,0 +1,67 @@
+name: Capturas da interface
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar navegador headless
+        run: |
+          npm init -y > /dev/null 2>&1 || true
+          npm install puppeteer-core --no-save
+          which google-chrome || which chromium-browser || which chromium
+      - name: Capturar telas publicas
+        run: |
+          cat > capture.mjs <<'EOF'
+          import puppeteer from 'puppeteer-core';
+          import fs from 'node:fs';
+          const exe = ['/usr/bin/google-chrome', '/usr/bin/chromium-browser', '/usr/bin/chromium'].find((p) => fs.existsSync(p));
+          if (!exe) throw new Error('Chrome nao encontrado');
+          const browser = await puppeteer.launch({ executablePath: exe, headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+          const page = await browser.newPage();
+          await page.setViewport({ width: 1600, height: 1000, deviceScaleFactor: 1 });
+          fs.mkdirSync('docs/screenshots', { recursive: true });
+          const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+          async function clickText(text) {
+            const ok = await page.evaluate((t) => {
+              const els = [...document.querySelectorAll('button, a')];
+              const el = els.find((e) => {
+                const r = e.getBoundingClientRect();
+                return r.width > 0 && r.height > 0 && e.textContent.trim().includes(t);
+              });
+              if (!el) return false;
+              el.click();
+              return true;
+            }, text);
+            if (!ok) throw new Error('Elemento nao encontrado: ' + text);
+          }
+          await page.goto('https://workerin.vercel.app', { waitUntil: 'networkidle2', timeout: 60000 });
+          await wait(3000);
+          await page.screenshot({ path: 'docs/screenshots/01-boas-vindas.png' });
+          await clickText('Quero conhecer primeiro');
+          await wait(4000);
+          await page.screenshot({ path: 'docs/screenshots/02-descobrir.png' });
+          await clickText('Ao vivo');
+          await wait(3500);
+          await page.screenshot({ path: 'docs/screenshots/03-ao-vivo.png' });
+          await clickText('Projetos');
+          await wait(3000);
+          await page.screenshot({ path: 'docs/screenshots/04-projetos.png' });
+          await clickText('Entrar ou criar perfil');
+          await wait(2000);
+          await page.screenshot({ path: 'docs/screenshots/05-login.png' });
+          await browser.close();
+          EOF
+          node capture.mjs
+          rm -f capture.mjs package.json package-lock.json
+          ls -lh docs/screenshots
+      - name: Publicar capturas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          git commit -m "Adiciona capturas reais da interface publica" || exit 0
+          git push
