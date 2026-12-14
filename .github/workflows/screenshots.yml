@@ -25,18 +25,26 @@ jobs:
           await page.setViewport({ width: 1600, height: 1000, deviceScaleFactor: 1 });
           fs.mkdirSync('docs/screenshots', { recursive: true });
           const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-          async function clickText(text) {
+          async function clickText(text, optional = false) {
             const ok = await page.evaluate((t) => {
-              const els = [...document.querySelectorAll('button, a')];
-              const el = els.find((e) => {
+              const els = [...document.querySelectorAll('button, a, [role="tab"], div, span, li')].filter((e) => {
                 const r = e.getBoundingClientRect();
-                return r.width > 0 && r.height > 0 && e.textContent.trim().includes(t);
+                const txt = e.textContent.trim().replace(/\s+/g, ' ');
+                return r.width > 0 && r.height > 0 && r.width < 900 && (txt === t || txt.startsWith(t + ' ') || txt.includes(t));
               });
+              els.sort((a, b) => {
+                const ra = a.getBoundingClientRect();
+                const rb = b.getBoundingClientRect();
+                return ra.width * ra.height - rb.width * rb.height;
+              });
+              const el = els.find((e) => e.textContent.trim().replace(/\s+/g, ' ').length < t.length + 30) || els[0];
               if (!el) return false;
               el.click();
               return true;
             }, text);
-            if (!ok) throw new Error('Elemento nao encontrado: ' + text);
+            console.log(text, ok);
+            if (!ok && !optional) throw new Error('Elemento nao encontrado: ' + text);
+            return ok;
           }
           await page.goto('https://workerin.vercel.app', { waitUntil: 'networkidle2', timeout: 60000 });
           await wait(3000);
@@ -47,9 +55,10 @@ jobs:
           await clickText('Ao vivo');
           await wait(3500);
           await page.screenshot({ path: 'docs/screenshots/03-ao-vivo.png' });
-          await clickText('Projetos');
-          await wait(3000);
-          await page.screenshot({ path: 'docs/screenshots/04-projetos.png' });
+          if (await clickText('Projetos', true)) {
+            await wait(3000);
+            await page.screenshot({ path: 'docs/screenshots/04-projetos.png' });
+          }
           await clickText('Entrar ou criar perfil');
           await wait(2000);
           await page.screenshot({ path: 'docs/screenshots/05-login.png' });
