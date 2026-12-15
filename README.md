@@ -1,8 +1,10 @@
-# WorkerIN
+# QETZI — Talent meets opportunity
+
+![Arte QETZI — Talent meets opportunity](docs/screenshots/qetzi-arte-print.png)
 
 **Plataforma de conexões profissionais entre freelancers e empresas.**
 
-[![Status: em produção](https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-brightgreen)](https://workerin.vercel.app)
+[![Status: em produção](https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-brightgreen)](https://qetzi.vercel.app)
 ![Front-end: Vanilla JavaScript](https://img.shields.io/badge/front--end-Vanilla%20JavaScript-f7df1e)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
@@ -11,29 +13,29 @@
 ![WebSocket](https://img.shields.io/badge/WebSocket-tempo%20real-blue)
 ![PWA](https://img.shields.io/badge/PWA-instal%C3%A1vel-5a0fc8)
 
-> **Acesse a plataforma:** [workerin.vercel.app](https://workerin.vercel.app)
+> **Acesse a plataforma:** [qetzi.vercel.app](https://qetzi.vercel.app)
 
-O **WorkerIN** aproxima talento e oportunidade em uma experiência direta e visual. Freelancers apresentam seu trabalho em perfis ricos, empresas publicam demandas e projetos, e os dois lados se descobrem por uma interface de arrastar (swipe), demonstram interesse mútuo e conversam em tempo real — sem intermediários desnecessários e sem sair da plataforma.
+O **QETZI** aproxima talento e oportunidade em uma experiência direta e visual. Freelancers apresentam seu trabalho em perfis ricos, empresas publicam demandas e projetos, e os dois lados se descobrem por uma interface de arrastar (swipe), demonstram interesse mútuo e conversam em tempo real — sem intermediários desnecessários e sem sair da plataforma.
 
-Este repositório é a **vitrine pública** do produto: apresenta a interface, as funcionalidades e a arquitetura em alto nível. O código-fonte do WorkerIN é proprietário e fechado (veja o aviso ao final).
+Este repositório é a **vitrine pública** do produto: apresenta a interface, as funcionalidades e a arquitetura em alto nível. O código-fonte do QETZI é proprietário e fechado (veja o aviso ao final).
 
 ## Capturas da interface
 
-### Boas-vindas
+### QETZI em uso
 
-![Tela de boas-vindas do WorkerIN](docs/screenshots/01-boas-vindas.png)
+![Print real da plataforma QETZI](docs/screenshots/print-qetzi.png)
 
-### Descobrir — perfis em cards com arrastar (swipe)
 
-![Tela Descobrir, com cards de perfis profissionais](docs/screenshots/02-descobrir.png)
 
-### Ao vivo — lives e projetos
 
-![Tela Ao vivo, com lives e projetos da comunidade](docs/screenshots/03-ao-vivo.png)
 
-### Login e cadastro
 
-![Tela de login e cadastro do WorkerIN](docs/screenshots/05-login.png)
+
+
+
+
+
+
 
 ## Funcionalidades
 
@@ -73,10 +75,10 @@ A separação entre front-end, API e serviços gerenciados mantém o produto sim
 
 ## Sobre este repositório
 
-Este repositório existe apenas como **vitrine** do WorkerIN. Ele não contém o código-fonte da plataforma, não é um projeto open source e não traz instruções de instalação ou replicação do serviço.
+Este repositório existe apenas como **vitrine** do QETZI. Ele não contém o código-fonte da plataforma, não é um projeto open source e não traz instruções de instalação ou replicação do serviço.
 
 ---
 
-**WorkerIN** — talento e oportunidade, em sintonia.
+**QETZI** — talento e oportunidade, em sintonia.
 
-© Scarlet Studio. Todos os direitos reservados. O código-fonte, a marca e os ativos do WorkerIN são proprietários e fechados; este repositório é somente uma apresentação pública do produto.
+© Scarlet Studio. Todos os direitos reservados. O código-fonte, a marca e os ativos do QETZI são proprietários e fechados; este repositório é somente uma apresentação pública do produto.
